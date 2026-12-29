@@ -57,6 +57,7 @@
 RCSTAG_H (indent, "$Id$");
 #include <config.h>
 
+#include <stddef.h>
 #include <libintl.h>
 #ifdef ENABLE_NLS
 #define _(X) gettext(X)
@@ -198,6 +199,21 @@ extern char *token;
 
 /** points to the first char after the end of token */
 extern char *token_end;
+
+/** True if p points to a string starting with the string literal s. */
+#define STARTS_WITH(p, s) (strncmp ((p), (s), sizeof (s) - 1) == 0)
+
+/** True if the current token is exactly the string literal s. */
+#define TOKEN_IS(s) \
+    ((token_end - token == (ptrdiff_t) sizeof (s) - 1) && \
+     STARTS_WITH (token, s))
+
+/** True if the string literal kw (e.g. "private:") comes right before buf_ptr.
+ * The colon isn't in e_code yet, so that needs one character less. */
+#define KEYWORD_PRECEDES(kw) \
+    ((e_code - s_code >= (ptrdiff_t) sizeof (kw) - 2) && \
+     (buf_ptr - in_prog >= (ptrdiff_t) sizeof (kw) - 1) && \
+     STARTS_WITH (buf_ptr - (sizeof (kw) - 1), kw))
 
 extern int squest;
 extern file_buffer_ty *current_input;

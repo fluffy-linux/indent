@@ -190,7 +190,7 @@ static void copy_id(
     /* If the token is va_dcl, it appears without a semicolon, so we
      * need to pretend that one was there.  */
 
-    if (((token_end - token) == 6) && (strncmp (token, "va_dcl", 6) == 0))
+    if (TOKEN_IS ("va_dcl"))
     {
         parser_state_tos->in_or_st = 0;
         parser_state_tos->just_saw_decl--;
@@ -873,15 +873,9 @@ static void handle_token_colon(
                 
         if (parser_state_tos->in_decl)
         {
-            if (!(((e_code - s_code > 6) && (buf_ptr - in_prog >= 8) &&
-                   !strncmp (&buf_ptr[-8], "private:", 8)) &&
-                  !isdigit (*buf_ptr)) &&
-                !(((e_code - s_code > 8) && (buf_ptr - in_prog >= 10) &&
-                   !strncmp (&buf_ptr[-10], "protected:", 10)) &&
-                  !isdigit (*buf_ptr)) &&
-                !(((e_code - s_code > 5) && (buf_ptr - in_prog >= 7) &&
-                   !strncmp (&buf_ptr[-7], "public:", 7)) &&
-                  !isdigit (*buf_ptr)))
+            if (!(KEYWORD_PRECEDES ("private:") && !isdigit (*buf_ptr)) &&
+                !(KEYWORD_PRECEDES ("protected:") && !isdigit (*buf_ptr)) &&
+                !(KEYWORD_PRECEDES ("public:") && !isdigit (*buf_ptr)))
             {
                 *(e_code++) = ':';
                 parser_state_tos->want_blank = false;
@@ -1547,7 +1541,7 @@ static void handle_token_decl(
     if ((parser_state_tos->last_token == rparen) &&
         parser_state_tos->in_parameter_declaration &&
         parser_state_tos->saw_double_colon &&
-        !strncmp (token, "const", 5))
+        STARTS_WITH (token, "const"))
     {
         set_buf_break (bb_const_qualifier, paren_target);
     }
@@ -1986,7 +1980,7 @@ static void handle_token_preesc(
 
     p = skip_horiz_space(p);
 
-    if (strncmp (p, "if", 2) == 0)
+    if (STARTS_WITH (p, "if"))
     {
         if (settings.blanklines_around_conditional_compilation)
         {
@@ -2038,8 +2032,8 @@ static void handle_token_preesc(
             /* GDB_HOOK_parser_state_tos */
         }
     }
-    else if ((strncmp (p, "else", 4) == 0) ||
-             (strncmp (p, "elif", 4) == 0))
+    else if (STARTS_WITH (p, "else") ||
+             STARTS_WITH (p, "elif"))
     {
         /* When we get #else, we want to restore the parser state to
          * what it was before the matching #if, so that things get
@@ -2048,7 +2042,7 @@ static void handle_token_preesc(
          * top elt of the stack because when we encounter the #endif,
          * it will pop the stack.  */
 
-        else_or_endif = (strncmp (p, "else", 4) == 0);
+        else_or_endif = STARTS_WITH (p, "else");
         prefix_blankline_requested = 0;
 
         if (parser_state_tos->next)
@@ -2105,7 +2099,7 @@ static void handle_token_preesc(
             *file_exit_value = indent_error;
         }
     }
-    else if (strncmp (p, "endif", 5) == 0)
+    else if (STARTS_WITH (p, "endif"))
     {
         else_or_endif = true;
         prefix_blankline_requested = 0;

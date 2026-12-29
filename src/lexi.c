@@ -382,7 +382,7 @@ extern codes_ty lexi(void)
 
       token_end = buf_ptr;
 
-      if (token_end - token == 13 && !strncmp (token, "__attribute__", 13))
+      if (TOKEN_IS ("__attribute__"))
       {
          last_code = decl;
          parser_state_tos->last_u_d = true;
@@ -393,7 +393,7 @@ extern codes_ty lexi(void)
 
      /* Handle operator declarations. */
 
-      if (token_end - token == 8 && !strncmp (token, "operator", 8))
+      if (TOKEN_IS ("operator"))
       {
          while (chartype[0xff & (int) *buf_ptr] == opchar)
          {
@@ -642,7 +642,7 @@ found_keyword:
             }
 
             if ((*tp == '_') && (in_prog + in_prog_size - tp >= 13) &&
-                !strncmp (tp, "__attribute__", 13))
+                STARTS_WITH (tp, "__attribute__"))
             {
               /* Found an __attribute__ after a function declaration */
               /* Must be a declaration */

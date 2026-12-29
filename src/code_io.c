@@ -462,7 +462,7 @@ void fill_buffer(void)
             
             /* Skip all lines between the indent off and on directives. */
             
-             if (strncmp (p, "*INDENT-OFF*", 12) == 0)
+             if (STARTS_WITH (p, "*INDENT-OFF*"))
              {
                 inhibit_indenting(true);
              }

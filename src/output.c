@@ -704,19 +704,19 @@ static int dump_line_label(void)
 
       preproc_postcrement = settings.force_preproc_width;
 
-      if (strncmp(p, "else", 4) == 0)
+      if (STARTS_WITH (p, "else"))
       {
          preproc_indent-=settings.force_preproc_width;
       }
-      else if ((strncmp(p, "if", 2) == 0) ||
-               (strncmp(p, "ifdef", 5) == 0))
+      else if (STARTS_WITH (p, "if") ||
+               STARTS_WITH (p, "ifdef"))
       {
       }
-      else if (strncmp(p, "elif", 4) == 0)
+      else if (STARTS_WITH (p, "elif"))
       {
          preproc_indent -= settings.force_preproc_width;
       }
-      else if (strncmp(p, "endif", 5) == 0)
+      else if (STARTS_WITH (p, "endif"))
       {
          preproc_indent -= settings.force_preproc_width;
          preproc_postcrement = 0;
@@ -740,8 +740,8 @@ static int dump_line_label(void)
       cur_col = count_columns (cur_col + preproc_indent + 1, p, NULL_CHAR);
       preproc_indent += preproc_postcrement;
    }
-   else if ((s_lab[0] == '#') && ((strncmp (&s_lab[1], "else", 4) == 0) ||
-                                  (strncmp (&s_lab[1], "endif", 5) == 0)))
+   else if ((s_lab[0] == '#') && (STARTS_WITH (&s_lab[1], "else") ||
+                                  STARTS_WITH (&s_lab[1], "endif")))
    {
      /* Treat #else and #endif as a special case because any text
       * after #else or #endif should be converted to a comment.  */
@@ -1247,7 +1247,7 @@ extern void dump_line (
                     p++;
                 }
 
-                if (!strncmp (p, "*INDENT-ON*", 11))
+                if (STARTS_WITH (p, "*INDENT-ON*"))
                 {
                     do
                     {
