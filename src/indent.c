@@ -149,6 +149,11 @@ static void sw_buffer(void)
     buf_ptr = save_com.ptr;
     buf_end = save_com.end;
     save_com.end = save_com.ptr;        /* make save_com empty */
+
+    /* Looking for the next token may have taken us to the end of the input,
+     * but we're about to go back and read it again. */
+
+    had_eof = false;
 }
 
 /**

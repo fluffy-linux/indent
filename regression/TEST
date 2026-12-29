@@ -75,7 +75,8 @@ SPECIALS="typedef-bug.c bug-hp.c bug-di.c newlined-parms.c indent.pro.c \
         label.c goto-1.c goto-2.c line-count.c decl_block.c pointer-pal.c else-comment-2-br.c else-comment-2-bl.c \
         else-comment-2-br-ce.c preserve-newline-after-right-brace.c gettext-strings.c single-line-conditionals.c \
         align-with-spaces.c no-space-after-fp-name.c spaces-around-initializers.c dont-tab-align-comments.c c99-compound-literal.c \
-        search-brace-heap-overwrite.c brace-comment-heap-overread.c"
+        search-brace-heap-overwrite.c brace-comment-heap-overread.c \
+        comment-unterminated-string.c"
 
 ARGS="-bad"
 $INDENT -npro $ARGS input/bad-break.c -o output/bad-break.c
@@ -131,6 +132,7 @@ ARGS="-bbb"
 $INDENT -npro $ARGS input/bbb-test.c -o output/bbb-test.c
 
 $INDENT -npro input/comments1.c -o output/comments1.c
+$INDENT -npro input/comment-unterminated-string.c -o output/comment-unterminated-string.c 2>/dev/null
 $INDENT -npro input/unknown-type.c -o output/unknown-type.c
 
 $INDENT -npro input/preesc-comment.c -o output/preesc-comment.c
