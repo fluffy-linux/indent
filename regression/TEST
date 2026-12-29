@@ -390,6 +390,7 @@ $INDENT -npro $A2 input/tabs.c -o output/tabs.c-2
 
 $INDENT -npro input/cplus-one.c -o output/cplus-one.c
 $INDENT -npro input/class-func.cc -o output/class-func.cc
+$INDENT -npro input/access-specifiers.cc -o output/access-specifiers.cc
 $INDENT -npro input/empty.c -o output/empty.c
 $INDENT -npro input/already-starred.c -o output/already-starred.c
 $INDENT -npro input/box-comm.c -o output/box-comm.c
@@ -410,7 +411,7 @@ $INDENT -npro input/on-off-2.c -o output/on-off-2.c
 cd output
 ERR=errors
 # currently fails:       two-on-line.c 
-for i in boxed.c-* outer.c-* newlines.c-* cplus.c-* tabs.c-* cplus-one.c class-func.cc \
+for i in boxed.c-* outer.c-* newlines.c-* cplus.c-* tabs.c-* cplus-one.c class-func.cc access-specifiers.cc \
         empty.c already-starred.c box-comm.c long-comm.c ind-star.c first-in-block.c \
         on-off-1.c on-off-2.c \
         method.c right-margin-comment.c
