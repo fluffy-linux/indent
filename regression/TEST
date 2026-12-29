@@ -6,6 +6,7 @@
 export LC_ALL=C
 
 INDENT=../src/indent
+TESTDIR=$PWD
 
 # First, make sure the executable exists
 
@@ -424,7 +425,7 @@ do
   fi
   echo
 done
-cd ..
+cd "$TESTDIR"
 echo Testing new comment stuff...Done.
 
 
@@ -486,7 +487,7 @@ then
   echo
   exit 1
 else
-  cd ..
+  cd "$TESTDIR"
     ls -l output
   rm -rf output
   echo
