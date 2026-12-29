@@ -403,9 +403,9 @@ extern codes_ty lexi(void)
             {
                fill_buffer();
             }
-         }
 
-         token_end = buf_ptr;
+            token_end = buf_ptr;
+         }
 
          skip_buffered_space(); /* adjusts buf_ptr */
             
