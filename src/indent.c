@@ -361,6 +361,7 @@ static BOOLEAN search_brace(
 
             /* Now copy this token we just found into the saved buffer. */
 
+            need_chars (&save_com, 1);
             *save_com.end++ = ' ';
             save_com.len++;
             buf_ptr = token;
@@ -417,6 +418,7 @@ static BOOLEAN search_brace(
                     dump_line(true, &paren_target, pbreak_line);
                     *flushed_nl = true;
                 } else if (*type_code == newline) {
+                    need_chars (&save_com, 1);
                     *save_com.end++ = EOL;
                     save_com.len++;
                 }

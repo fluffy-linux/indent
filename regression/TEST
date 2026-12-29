@@ -74,7 +74,8 @@ SPECIALS="typedef-bug.c bug-hp.c bug-di.c newlined-parms.c indent.pro.c \
         bad-comment.c unknown-type.c unknown-type-npsl.c bug-npsl.c bug-psl.c do-cdw.c \
         label.c goto-1.c goto-2.c line-count.c decl_block.c pointer-pal.c else-comment-2-br.c else-comment-2-bl.c \
         else-comment-2-br-ce.c preserve-newline-after-right-brace.c gettext-strings.c single-line-conditionals.c \
-        align-with-spaces.c no-space-after-fp-name.c spaces-around-initializers.c dont-tab-align-comments.c c99-compound-literal.c"
+        align-with-spaces.c no-space-after-fp-name.c spaces-around-initializers.c dont-tab-align-comments.c c99-compound-literal.c \
+        search-brace-heap-overwrite.c"
 
 ARGS="-bad"
 $INDENT -npro $ARGS input/bad-break.c -o output/bad-break.c
@@ -89,6 +90,7 @@ $INDENT -npro $ARGS input/struct-decl.c -o output/struct-decl-kr.c
 $INDENT -npro $ARGS input/embedded-cuddle1.c -o output/embedded-cuddle1.c
 $INDENT -npro $ARGS input/embedded-cuddle2.c -o output/embedded-cuddle2.c
 $INDENT -npro $ARGS input/kr-proc-decls.c -o output/kr-proc-decls.c
+$INDENT -npro $ARGS input/search-brace-heap-overwrite.c -o output/search-brace-heap-overwrite.c
 
 ARGS="-cli23 -bli8 -di50 -cbi1 -ci7 -i5"
 $INDENT -npro $ARGS     input/case.c -o output/case.c
