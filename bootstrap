@@ -33,10 +33,19 @@ autoconf --version
 autoconf
 
 # get the latest config files.
+# If that fails, automake will install its own copies.
 
 cd config
-wget -q "http://savannah.gnu.org/cgi-bin/viewcvs/*checkout*/config/config/config.guess"
-wget -q "http://savannah.gnu.org/cgi-bin/viewcvs/*checkout*/config/config/config.sub"
+for f in config.guess config.sub; do
+    if wget -q -O "$f.tmp" "https://git.savannah.gnu.org/cgit/config.git/plain/$f" \
+       && head -c 2 "$f.tmp" | grep -q '#!'
+    then
+        mv "$f.tmp" "$f"
+    else
+        echo "warning: could not fetch the latest $f" >&2
+        rm -f "$f.tmp"
+    fi
+done
 cd ..
 
 echo
