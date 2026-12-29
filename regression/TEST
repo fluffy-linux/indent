@@ -391,6 +391,7 @@ $INDENT -npro     input/tabs.c -o -fc1 output/tabs.c-0
 $INDENT -npro $A1 input/tabs.c -o output/tabs.c-1
 $INDENT -npro $A2 input/tabs.c -o output/tabs.c-2
 
+$INDENT -npro -st < input/stdin-no-newline.c > output/stdin-no-newline.c
 $INDENT -npro input/cplus-one.c -o output/cplus-one.c
 $INDENT -npro input/class-func.cc -o output/class-func.cc
 $INDENT -npro input/access-specifiers.cc -o output/access-specifiers.cc
@@ -414,7 +415,7 @@ $INDENT -npro input/on-off-2.c -o output/on-off-2.c
 cd output
 ERR=errors
 # currently fails:       two-on-line.c 
-for i in boxed.c-* outer.c-* newlines.c-* cplus.c-* tabs.c-* cplus-one.c class-func.cc access-specifiers.cc \
+for i in boxed.c-* outer.c-* newlines.c-* cplus.c-* tabs.c-* stdin-no-newline.c cplus-one.c class-func.cc access-specifiers.cc \
         empty.c already-starred.c box-comm.c long-comm.c ind-star.c first-in-block.c \
         on-off-1.c on-off-2.c \
         method.c right-margin-comment.c

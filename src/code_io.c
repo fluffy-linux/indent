@@ -374,10 +374,16 @@ file_buffer_ty * read_stdin(void)
         if (ch != EOF)
         {
             size += (2 * BUFSIZ);
-            stdinptr.data = xrealloc (stdinptr.data, (unsigned) size);
+            stdinptr.data = xrealloc (stdinptr.data, (unsigned) size + 1);
             p = stdinptr.data + stdinptr.size;
         }
     } while (ch != EOF);
+
+    if ((stdinptr.size > 0) && (stdinptr.data[stdinptr.size - 1] != EOL))
+    {
+        stdinptr.data[stdinptr.size] = EOL;
+        stdinptr.size++;
+    }
 
     stdinptr.name = "Standard Input";
     stdinptr.data[stdinptr.size] = EOS;
