@@ -197,7 +197,7 @@ extern void print_comment(
 
             CHECK_COM_SIZE(1);
             *e_com++ = *buf_ptr++;
-         } while ((*buf_ptr != '*') && (buf_ptr < buf_end));
+         } while ((buf_ptr < buf_end) && (*buf_ptr != '*'));
 
          /* Make sure we don't go past the end of the buffer */
          if (buf_ptr > buf_end)

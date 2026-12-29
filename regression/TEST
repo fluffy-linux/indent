@@ -445,6 +445,14 @@ then
     echo >> $ERR
 fi
 
+# ... and one byte further when the input just fits into the buffer
+(head -c 139261 /dev/zero | tr '\0' '\n'; printf '/*') | $INDENT -npro -st > /dev/null 2>&1
+if [ $? -ne 0 ]
+then
+    echo "ERROR: print_comment reads past the end of a full buffer." | tee -a $ERR
+    echo >> $ERR
+fi
+
 # Heap corruption by writing past the end of combuf
 $INDENT -npro -st > /dev/null 2>&1 < input/combuf-heap-corruption
 if [ $? -ne 0 ]
