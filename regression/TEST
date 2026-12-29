@@ -75,7 +75,7 @@ SPECIALS="typedef-bug.c bug-hp.c bug-di.c newlined-parms.c indent.pro.c \
         label.c goto-1.c goto-2.c line-count.c decl_block.c pointer-pal.c else-comment-2-br.c else-comment-2-bl.c \
         else-comment-2-br-ce.c preserve-newline-after-right-brace.c gettext-strings.c single-line-conditionals.c \
         align-with-spaces.c no-space-after-fp-name.c spaces-around-initializers.c dont-tab-align-comments.c c99-compound-literal.c \
-        search-brace-heap-overwrite.c"
+        search-brace-heap-overwrite.c brace-comment-heap-overread.c"
 
 ARGS="-bad"
 $INDENT -npro $ARGS input/bad-break.c -o output/bad-break.c
@@ -180,6 +180,7 @@ $INDENT -npro -br -ce input/else-comment.c -o output/else-comment-br-ce.c
 $INDENT -npro -bl     input/else-comment-2.c -o output/else-comment-2-bl.c
 $INDENT -npro -br     input/else-comment-2.c -o output/else-comment-2-br.c
 $INDENT -npro -br -ce input/else-comment-2.c -o output/else-comment-2-br-ce.c
+$INDENT -npro -br     input/brace-comment-heap-overread.c -o output/brace-comment-heap-overread.c
 $INDENT -npro -br -ce input/preserve-newline-after-right-brace.c -o output/preserve-newline-after-right-brace.c
 
 ARGS=""

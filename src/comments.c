@@ -165,7 +165,7 @@ extern void print_comment(
       visible_preamble = 0;
 
       /* If this comment is in the save buffer, trust it's start_column. */
-      if ((buf_ptr >= save_com.ptr) && (buf_ptr <= save_com.ptr + save_com.len))
+      if ((buf_ptr >= save_com.ptr) && (buf_ptr <= save_com.ptr + save_com.size))
       {
           start_column = save_com.start_column;
       }

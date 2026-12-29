@@ -146,7 +146,7 @@ extern int current_column (void)
     /* Use save_com.size here instead of save_com.end, because save_com is
      * already emptied at this point. */
   
-    if ((buf_ptr >= save_com.ptr) && (buf_ptr <= save_com.ptr + save_com.len))
+    if ((buf_ptr >= save_com.ptr) && (buf_ptr <= save_com.ptr + save_com.size))
     {
         p = save_com.ptr;
         column = save_com.start_column;
