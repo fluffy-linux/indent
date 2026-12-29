@@ -873,13 +873,13 @@ static void handle_token_colon(
                 
         if (parser_state_tos->in_decl)
         {
-            if (!(((e_code - s_code > 6) &&
+            if (!(((e_code - s_code > 6) && (buf_ptr - in_prog >= 8) &&
                    !strncmp (&buf_ptr[-8], "private:", 8)) &&
                   !isdigit (*buf_ptr)) &&
-                !(((e_code - s_code > 8) &&
+                !(((e_code - s_code > 8) && (buf_ptr - in_prog >= 10) &&
                    !strncmp (&buf_ptr[-10], "protected:", 10)) &&
                   !isdigit (*buf_ptr)) &&
-                !(((e_code - s_code > 5) &&
+                !(((e_code - s_code > 5) && (buf_ptr - in_prog >= 7) &&
                    !strncmp (&buf_ptr[-7], "public:", 7)) &&
                   !isdigit (*buf_ptr)))
             {
