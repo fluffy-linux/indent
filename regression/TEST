@@ -432,7 +432,7 @@ echo Testing bad code handling....
 ERR=output/errors
 
 # print_comment() was reading past the end of the buffer...
-echo -ne '/*' | $INDENT -npro -st > /dev/null 2>&1
+printf '/*' | $INDENT -npro -st > /dev/null 2>&1
 if [ $? -ne 0 ]
 then
     echo "ERROR: print_comment reads past the end of the buffer." | tee -a $ERR
