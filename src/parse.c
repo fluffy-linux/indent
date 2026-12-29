@@ -87,6 +87,26 @@ extern void init_parser(void)
 }
 
 /**
+ * Free a parser state and all states below it. There's more than one of them
+ * if #if directives are unbalanced.
+ */
+
+static void free_parser_states(parser_state_ty * state)
+{
+    while (state)
+    {
+        parser_state_ty * next = state->next;
+
+        xfree(state->p_stack);
+        xfree(state->il);
+        xfree(state->cstk);
+        xfree(state->paren_indents);
+        xfree(state);
+        state = next;
+    }
+}
+
+/**
  * Free all memory allocated in init_parser().
  */
 extern void uninit_parser(void)
@@ -96,11 +116,7 @@ extern void uninit_parser(void)
         return;
     }
 
-    xfree(parser_state_tos->p_stack);
-    xfree(parser_state_tos->il);
-    xfree(parser_state_tos->cstk);
-    xfree(parser_state_tos->paren_indents);
-    xfree(parser_state_tos);
+    free_parser_states(parser_state_tos);
     xfree(save_com.ptr);
     xfree(combuf);
     xfree(labbuf);
@@ -115,6 +131,7 @@ extern void uninit_parser(void)
 
 extern void reset_parser(void)
 {
+    free_parser_states(parser_state_tos->next);
     parser_state_tos->next             = 0;
     parser_state_tos->tos              = 0;
     parser_state_tos->p_stack[0]       = stmt;    /*!< this is the parser's stack */
